@@ -1,0 +1,10 @@
+# Teleoperation and recording settings -- YOURS to change (Task 1).
+teleop:
+  v_step: 0.1            # m/s per Up/Down key press
+  w_step: 0.3            # rad/s per Left/Right key press
+  v_limit: null          # optional tighter speed limit than the robot's (m/s), null = robot limit
+  w_limit: null          # optional tighter turn-rate limit (rad/s), null = robot limit
+  use_videos: true       # camera frames as MP4 (smaller) or as PNG images (false)
+  save_failures: false   # keep recordings that end in a collision or timeout
+  min_frames: 10         # recordings with fewer frames are discarded
+  trim_idle_start: true  # drop frames before the first motion command

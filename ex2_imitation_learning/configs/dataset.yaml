@@ -1,0 +1,22 @@
+# Preprocessing, splitting and loading -- YOURS to change (Task 2).
+dataset:
+  image_size: [96, 128]          # (height, width) the policy sees
+  image_normalization: imagenet  # imagenet (ImageNet mean/std) | unit (scale to [0, 1] only)
+  lidar_beams: null              # downsample to this many beams (min-pooling); null = keep all
+  lidar_normalization: linear    # linear: r / max_range | inverse: min_range / r
+  action_normalization: bounds   # bounds: robot limits -> [-1, 1] | mean_std: training statistics
+  state_normalization: bounds    # same choices for the measured velocity
+  chunk_size: 20                 # future actions per sample (1 s at 20 Hz); 1 = single-step
+  val_fraction: 0.15             # fraction of LAYOUTS held out for validation
+  split_seed: 0
+  batch_size: 32
+  num_workers: 0                 # DataLoader workers (0 is safest on Windows)
+  outcomes: [success]            # which recorded outcomes are used for training
+  augmentation:
+    enabled: true
+    image_shift: 4               # pixels
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.2
+    lidar_noise_std: 0.01        # fraction of max_range
+    lidar_dropout: 0.01          # probability that a beam reads max_range

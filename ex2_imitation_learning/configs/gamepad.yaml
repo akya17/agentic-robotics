@@ -1,0 +1,31 @@
+# Gamepad for teleoperation (optional) -- YOURS to change.
+# Use it with:  python scripts/record_demos.py --operator <name> --gamepad
+# Needs pygame (pip install pygame). Check your pad: python scripts/check_gamepad.py
+gamepad:
+  device: 0                # which gamepad, if several are connected (0 = the first)
+  drive_axis: lefty        # push up = forward, down = backward
+  turn_axis: leftx         # push left = turn left, right = turn right
+  deadzone: 0.15           # stick positions closer to the centre count as centred
+  # button -> command.  Buttons (Xbox names; PlayStation: a = Cross, b = Circle,
+  # x = Square, y = Triangle): a b x y back start guide leftshoulder rightshoulder
+  # leftstick rightstick dpup dpdown dpleft dpright lefttrigger righttrigger.
+  # Commands: record_start record_stop record_discard new_start next_scenario
+  # reset_episode stop faster slower turn_left turn_right.
+  buttons:
+    a: record_start        # like key 6
+    b: record_stop         # like key 7 (stop recording and save)
+    x: record_discard      # like key 8
+    y: new_start           # like key 9
+    start: next_scenario   # like Enter
+    back: reset_episode    # like Backspace
+    rightshoulder: stop    # like Space (robot stops)
+    dpup: faster           # the D-pad works like the arrow keys
+    dpdown: slower
+    dpleft: turn_left
+    dpright: turn_right
+  # Only for a device that is not recognised as a standard gamepad
+  # (check_gamepad.py tells you): its axis, button and hat numbers.
+  raw:
+    axes: {leftx: 0, lefty: 1, rightx: 2, righty: 3}
+    buttons: {a: 0, b: 1, x: 2, y: 3, leftshoulder: 4, rightshoulder: 5, back: 6, start: 7}
+    dpad_hat: 0

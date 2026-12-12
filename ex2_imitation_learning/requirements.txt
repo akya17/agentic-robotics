@@ -1,0 +1,8 @@
+# Python >= 3.12 (required by LeRobot 0.7) on Linux, macOS (Intel / Apple silicon) or Windows.
+mujoco==3.17.*
+lerobot[dataset,smolvla]==0.7.0   # LeRobotDataset v3 + SmolVLA (Task 4: transformers, accelerate);
+                                  # installs PyTorch, torchvision, datasets, pyarrow, torchcodec
+numpy>=2.0,<2.3
+pyyaml>=6.0
+matplotlib>=3.7
+# optional, for driving with a gamepad (record_demos.py --gamepad):  pip install pygame

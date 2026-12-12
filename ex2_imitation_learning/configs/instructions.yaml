@@ -1,0 +1,7 @@
+# Language instructions (fixed). "{color}" is replaced by the colour of the
+# target goal. Every recording gets one of these phrasings.
+instructions:
+  seen:
+    - drive to the {color} flag
+    - go to the {color} flag
+    - navigate to the {color} flag

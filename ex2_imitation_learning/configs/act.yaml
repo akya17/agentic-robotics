@@ -1,0 +1,36 @@
+# Action Chunking Transformer -- YOURS to change (Task 3).
+# The chunk length K is dataset.chunk_size in configs/dataset.yaml
+# (scripts/train_act.py --chunk-size overrides it for one run).
+act:
+  model:
+    backbone: {}                  # settings of your image backbone (build_image_backbone in layers.py)
+    lidar_channels: [32, 64, 128] # stride-2 Conv1d layers -> one token per ~8 beams
+    d_model: 256                  # transformer width
+    nhead: 8
+    enc_layers: 4                 # transformer encoder layers
+    dec_layers: 1                 # transformer decoder layers
+    cvae_layers: 4                # CVAE (posterior) encoder layers, training only
+    ff_dim: 1024                  # feed-forward width
+    latent_dim: 32                # size of the CVAE latent z
+    dropout: 0.1
+  train:
+    steps: 20000                  # optimiser steps
+    lr: 1.0e-4                    # transformer, encoders and heads
+    lr_backbone: 1.0e-4           # image backbone
+    weight_decay: 1.0e-4
+    warmup_steps: 500             # linear learning-rate warm-up
+    grad_clip: 10.0               # max gradient norm
+    kl_weight: 10.0               # beta of the CVAE objective
+    episode_splits: [train]       # recording splits used (ACT ignores the instruction)
+    log_every: 100
+    val_every: 1000               # offline validation: L1 with z = 0
+    val_batches: null             # null = the whole validation set
+    closed_loop_every: 5000       # closed-loop validation on held-out layouts (0 = off)
+    closed_loop_episodes: 10
+    checkpoint_every: 5000
+    seed: 0
+    device: auto                  # auto | cpu | cuda | mps
+  execution:
+    mode: temporal_ensemble       # open_loop | receding | temporal_ensemble
+    n_exec: 10                    # receding: actions executed per prediction (0.5 s at 20 Hz)
+    m: 0.01                       # temporal_ensemble: weight exp(-m * i), i = 0 is the oldest prediction

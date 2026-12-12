@@ -1,0 +1,18 @@
+# SmolVLA -- YOURS to change (Task 4).
+vla:
+  inputs:
+    variant: A               # A camera | B camera + your LiDAR image | C camera + your LiDAR values in the state
+    lidar_image_size: 256    # B: your LiDAR image, pixels per side
+    lidar_state_size: 27     # C: LiDAR values in the state
+  train:
+    base_model: lerobot/smolvla_base   # downloaded from Hugging Face on first use
+    steps: 20000
+    batch_size: 32           # lower it if the GPU runs out of memory
+    n_action_steps: 10       # actions executed per prediction (0.5 s); eval_policy.py --n-action-steps overrides it
+    save_freq: 5000          # checkpoint every N steps (and after the last)
+    log_freq: 100
+    num_workers: 0           # data-loading processes (0 is safest on Windows)
+    seed: 1000
+    device: mps             # cuda | mps | cpu (cpu only for a smoke test)
+    episode_splits: [train, train_multi]   # SmolVLA uses the instruction, so it learns from multi-goal scenes too
+    extra_args: []           # more lerobot-train arguments, e.g. ["--policy.optimizer_lr=5e-5"]

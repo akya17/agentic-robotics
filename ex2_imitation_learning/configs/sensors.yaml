@@ -1,0 +1,12 @@
+# Sensor settings -- YOURS to choose. These values override configs/env.yaml.
+# They are stored in the dataset metadata when you record, and every later
+# stage (training, evaluation) re-creates the sensors from the dataset, so
+# decide before you record: changing them afterwards requires new recordings.
+lidar:
+  num_beams: 360       # beams spread over fov_deg (360 deg: one beam per 1 deg)
+  fov_deg: 360        # centred on the heading; < 360 = beams from -fov/2 to +fov/2 inclusive
+  max_range: 4.0      # m, readings without a return are reported as max_range
+camera:
+  width: 256          # pixels (16 ... 1280)
+  height: 192          # pixels (16 ... 960)
+  fovy_deg: 90.0      # vertical field of view (horizontal follows from the aspect ratio)
