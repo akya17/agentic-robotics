@@ -1,22 +1,5 @@
 #!/usr/bin/env python3
-"""Check your work and pack submission.zip.
 
-    python scripts/export_submission.py --task 2                                   # Tasks 1-2
-    python scripts/export_submission.py --task 3 --run outputs/act/k20 outputs/act/k1
-    python scripts/export_submission.py --task 4 --run outputs/act/k20 outputs/act/k1 \\
-        --vla-run outputs/smolvla/C outputs/smolvla/A outputs/smolvla/B
-
-The script validates the dataset (it refuses to pack a dataset with errors),
-checks that your splits are free of leakage, and writes submission.zip with:
-
-    the files you implement (README.md, "What you implement") and your configs
-    run/<name>/...        Task 3: per ACT run best.pt, history.jsonl, training.png, config.json and
-                          its eval_val_*.json results; the FIRST run is your final policy
-    vla_run/<name>/...    Task 4: per SmolVLA run its eval_val_*.json results, magni_vla.json and the
-                          settings of its newest checkpoint (not the weights: hand those in as your
-                          instructor says); the FIRST run is your final policy
-    dataset/...           the LeRobotDataset incl. meta/magni_episodes.jsonl and splits.json
-"""
 from __future__ import annotations
 
 import argparse
